@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Baby ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    overflow: hidden;
+}
+
+/* LOGIN PAGE */
+#loginPage {
+    background: url('background.jpg') no-repeat center/cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    background: rgba(0, 50, 30, 0.8);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    color: gold;
+}
+
+input {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    background: gold;
+    color: darkgreen;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+/* MAIN */
+#mainContent {
+    display: none;
+    height: 100vh;
+    background: #013220;
+    color: gold;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* PAGES */
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+/* GALLERY */
+#gallery img {
+    width: 250px;
+    margin-top: 50px;
+    border-radius: 10px;
+}
+
+/* LETTER */
+#letter {
+    display: none;
+    padding: 50px;
+    line-height: 1.8;
+}
+
+/* FALLING WORDS */
+.word {
+    opacity: 0;
+    position: relative;
+    display: inline-block;
+    transform: translateY(-50px);
+    animation: fallWord 0.8s forwards;
+}
+
+@keyframes fallWord {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEARTS */
+.heart {
+    position: absolute;
+    color: pink;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+    0% { top: -10%; }
+    100% { top: 110%; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+    <div class="login-box">
+        <h2>Enter My Heart ❤️</h2>
+        <input type="text" id="username" placeholder="Username"><br>
+        <input type="password" id="password" placeholder="Password"><br>
+        <button onclick="login()">Enter</button>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div id="mainContent">
+
+    <!-- GALLERY -->
+    <div id="gallery" class="page">
+        <h1>Our Memories ❤️</h1>
+        <img src="image01.jpg">
+        <br><br>
+        <button onclick="nextPage()">Next ➡️</button>
+    </div>
+
+    <!-- LETTER -->
+    <div id="letter" class="page">
+        <h1>My Letter To You 💌</h1>
+        <p id="letterText"></p>
+    </div>
+
+</div>
+
+<!-- MUSIC -->
+<audio id="music" src="mysong.mp3"></audio>
+
+<script>
+function login() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+    if (user === "JoashManicum" && pass === "07/10/02") {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+
+        startMusic();
+        startHearts();
+    } else {
+        alert("Wrong details 😢");
+    }
+}
+
+// MUSIC
+function startMusic() {
+    const music = document.getElementById("music");
+    music.play().catch(() => {
+        document.body.addEventListener("click", () => music.play(), { once: true });
+    });
+}
+
+// NEXT PAGE
+function nextPage() {
+    document.getElementById("gallery").style.display = "none";
+    document.getElementById("letter").style.display = "block";
+
+    showLetter();
+}
+
+// FALLING WORD LETTER
+function showLetter() {
+    const text = `My baby… ❤️
+
+From the very beginning, there was always something about us that just felt right. Like we didn’t have to try too hard… it just flowed. And that’s why “Best Part” became our song — because it feels like us.
+
+It’s soft, it’s calm, it’s real… and it reminds me of the way I feel when I’m with you. Out of everything in my life, all the chaos, all the noise — you are my peace. You are my comfort. You are my best part.
+
+Every time that song plays, I don’t just hear music… I feel us. I think about every hug, every kiss, every moment where nothing else mattered except being close to you. You’ve given me a kind of love I didn’t even know I needed, and I’ll never take that for granted.
+
+This whole little gift is just a small way of showing you how much you mean to me, but the truth is… no words could ever fully explain it.
+
+I love you, forever. ❤️`;
+
+    const container = document.getElementById("letterText");
+    container.innerHTML = "";
+
+    const words = text.split(" ");
+
+    words.forEach((word, index) => {
+        let span = document.createElement("span");
+        span.className = "word";
+        span.style.animationDelay = (index * 0.08) + "s";
+        span.innerHTML = word + " ";
+        container.appendChild(span);
+    });
+}
+
+// HEARTS
+function startHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (20 + Math.random() * 20) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
